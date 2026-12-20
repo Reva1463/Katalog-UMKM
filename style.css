@@ -1,0 +1,336 @@
+:root {
+  --daun: #14533c;
+  --padi: #f2b731;
+  --genteng: #b93f2a;
+  --langit: #e8f3ee;
+  --tinta: #17281f;
+  --putih: #fff;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--langit);
+  color: var(--tinta);
+  line-height: 1.65;
+}
+h1,
+h2,
+h3,
+.merek {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.15;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--genteng);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: 0;
+}
+.atas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px max(16px, calc((100% - 1080px) / 2));
+  background: var(--daun);
+  color: #fff;
+}
+.merek {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 4px;
+}
+nav a {
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+nav a[aria-current] {
+  background: var(--padi);
+  color: var(--tinta);
+}
+.hero {
+  background: linear-gradient(
+    180deg,
+    var(--daun) 0%,
+    #1c6660 52%,
+    #8cc5ad 76%,
+    #ffe2a0 100%
+  );
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero > div:first-child {
+  max-width: 1080px;
+  margin: auto;
+  padding: 56px 16px 24px;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  font-weight: 800;
+  max-width: 13ch;
+}
+.hero p {
+  max-width: 46ch;
+  margin: 18px 0 28px;
+  font-size: 1.05rem;
+}
+.booth {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(8px, 3vw, 40px);
+  padding: 8px 16px 0;
+  border-bottom: 14px solid #8fb843;
+}
+.booth svg {
+  width: min(31%, 300px);
+  height: auto;
+  display: block;
+}
+.tombol {
+  display: inline-block;
+  background: var(--padi);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 13px 24px;
+  border-radius: 12px;
+}
+.bagian {
+  max-width: 1080px;
+  margin: auto;
+  padding: 44px 16px;
+}
+.bagian > h2,
+.bagian > h1 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  margin-bottom: 20px;
+}
+.cari {
+  width: 100%;
+  font: inherit;
+  padding: 15px 18px;
+  border: 2px solid var(--daun);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--tinta);
+}
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+.filter button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid var(--daun);
+  background: none;
+  color: var(--daun);
+  padding: 6px 16px;
+  border-radius: 99px;
+}
+.filter button[aria-pressed="true"] {
+  background: var(--daun);
+  color: #fff;
+}
+.jumlah {
+  margin: 8px 0 18px;
+  font-size: 0.9rem;
+}
+.grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+/* kartu bergaya tenda warung */
+.kartu {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  text-decoration: none;
+  border-radius: 6px 6px 20px 20px;
+  transition: transform 0.18s;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* target sentuh nyaman */
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+}
+.filter button {
+  min-height: 44px;
+}
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+/* teks panjang tidak melebar */
+.teks h3,
+.detail h1,
+.detail dd {
+  overflow-wrap: anywhere;
+}
+
+/* efek hover hanya untuk perangkat dengan mouse */
+@media (hover: hover) {
+  .kartu:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* perapian khusus HP */
+@media (max-width: 600px) {
+  nav {
+    width: 100%;
+  }
+  nav a {
+    flex: 1;
+    justify-content: center;
+  }
+  .hero {
+    background: linear-gradient(
+      180deg,
+      var(--daun) 0%,
+      #1c6660 70%,
+      #8cc5ad 88%,
+      #ffe2a0 100%
+    );
+  }
+  .hero > div:first-child {
+    padding: 36px 16px 20px;
+  }
+  .bagian {
+    padding: 32px 16px;
+  }
+}
+.tenda {
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--warna) 0 28px,
+    #fff3d1 28px 56px
+  );
+  -webkit-mask: var(--gerigi);
+  mask: var(--gerigi);
+  --gerigi: linear-gradient(#000 0 0) top/100% 16px no-repeat,
+    radial-gradient(14px at 14px 0, #000 98%, #0000) 0 16px/28px 14px repeat-x;
+  border-radius: 6px 6px 0 0;
+}
+.gambar {
+  margin: 8px 14px 0;
+  aspect-ratio: 4/3;
+  border-radius: 12px;
+  background: var(--langit);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font:
+    800 3.6rem "Bricolage Grotesque",
+    sans-serif;
+  color: var(--warna);
+}
+.gambar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.teks {
+  padding: 16px 18px 20px;
+}
+.teks h3 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+.kat {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--warna);
+}
+.teks p {
+  font-size: 0.93rem;
+  margin-top: 8px;
+}
+.kosong {
+  background: #fff;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+}
+.detail {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: start;
+  margin-top: 20px;
+}
+.detail .gambar {
+  margin: 0;
+}
+.detail h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 6px;
+}
+.detail dl {
+  margin: 22px 0;
+}
+.detail dt {
+  font-weight: 700;
+  margin-top: 12px;
+}
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tombol.garis {
+  background: none;
+  border: 2px solid var(--daun);
+}
+.prosa {
+  max-width: 62ch;
+}
+.prosa p {
+  margin-bottom: 14px;
+}
+footer {
+  background: var(--tinta);
+  color: #fff;
+  text-align: center;
+  padding: 26px 16px;
+  margin-top: 30px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu {
+    transition: none;
+  }
+  .kartu:hover {
+    transform: none;
+  }
+}
